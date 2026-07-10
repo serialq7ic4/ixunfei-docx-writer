@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ixunfei-docx-writer"
+version = "0.1.0"
+description = "Write authorized i讯飞/LarkShell docx documents and OKR content."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "serialq7ic4" }]
+dependencies = [
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2",
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+crypto = [
+  "cryptography>=42.0",
+]
+windows = [
+  "cryptography>=42.0",
+  "pywin32>=306; platform_system == 'Windows'",
+]
+
+[project.scripts]
+ixfwrite = "ixunfei_docx_writer.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ixunfei_docx_writer"]
+
