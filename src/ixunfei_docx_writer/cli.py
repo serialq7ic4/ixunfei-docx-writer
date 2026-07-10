@@ -12,6 +12,7 @@ from ixunfei_docx_writer.cookies.macos_larkshell import (
     DEFAULT_HOST_LIKE,
     DEFAULT_KEYCHAIN_SERVICE,
 )
+from ixunfei_docx_writer.docx import DEFAULT_SPACE_API, DocxPublishConfig, publish_markdown
 from ixunfei_docx_writer.errors import fail
 
 
@@ -21,7 +22,19 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command")
 
     docx = commands.add_parser("docx", help="Publish Markdown as a docx document.")
-    docx.add_subparsers(dest="docx_command")
+    docx_commands = docx.add_subparsers(dest="docx_command")
+    publish = docx_commands.add_parser("publish", help="Publish a Markdown file.")
+    publish.add_argument("markdown")
+    publish.add_argument("--base-url", required=True)
+    publish.add_argument("--space-api", default=DEFAULT_SPACE_API)
+    publish.add_argument("--cookies", default=DEFAULT_COOKIES)
+    publish.add_argument("--member-id", default="")
+    publish.add_argument("--parent-token", default="")
+    publish.add_argument("--title", default="")
+    publish.add_argument("--title-suffix", default="")
+    publish.add_argument("--require", action="append", default=[])
+    publish.add_argument("--apply", action="store_true")
+    publish.add_argument("--dry-run", action="store_true")
 
     okr = commands.add_parser("okr", help="Write approved OKR content.")
     okr.add_subparsers(dest="okr_command")
@@ -61,6 +74,32 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.version:
         print(f"ixfwrite {__version__}")
+        return 0
+    if args.command == "docx" and args.docx_command == "publish":
+        try:
+            payload = publish_markdown(
+                DocxPublishConfig(
+                    markdown_path=Path(args.markdown),
+                    base_url=args.base_url,
+                    cookies_path=Path(args.cookies),
+                    space_api=args.space_api,
+                    member_id=args.member_id,
+                    parent_token=args.parent_token,
+                    title=args.title,
+                    title_suffix=args.title_suffix,
+                    required_text=tuple(args.require),
+                    apply=bool(args.apply and not args.dry_run),
+                )
+            )
+        except Exception as exc:
+            fail(
+                error_type="remote",
+                subtype="remote_write_failed",
+                message=str(exc),
+                hint="Check the Markdown path, tenant URL, local session, and document permissions.",
+                retryable=True,
+            )
+        print(json.dumps(payload, ensure_ascii=False))
         return 0
     if args.command == "cookies" and args.cookies_command == "export":
         try:
