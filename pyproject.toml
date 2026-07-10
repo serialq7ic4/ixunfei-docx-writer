@@ -41,3 +41,6 @@ target-version = "py311"
 [tool.hatch.build.targets.wheel]
 packages = ["src/ixunfei_docx_writer"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "ixunfei_docx_writer/_resources/skills"
+"references" = "ixunfei_docx_writer/_resources/references"

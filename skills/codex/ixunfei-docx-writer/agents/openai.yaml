@@ -1,0 +1,5 @@
+interface:
+  display_name: "i讯飞云文档写入"
+  short_description: "发布 Markdown 并写入已确认的 OKR 内容"
+  default_prompt: "Use $ixunfei-docx-writer to publish approved Markdown or write approved Objective and Key Result content."
+
