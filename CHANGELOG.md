@@ -19,5 +19,5 @@ Entries are human-written and release-focused. Move relevant items from `Unrelea
 ### Security
 
 - Remote mutations require explicit `--apply`, while destructive pruning requires explicit `--prune`.
-- Exported cookie files use private permissions and diagnostic output excludes cookie values.
+- Exported cookie files use private POSIX permissions, while Windows relies on the local user-profile ACL; diagnostic output excludes cookie values.
 - Public fixtures and documentation use synthetic tenant URLs, identifiers, and content.

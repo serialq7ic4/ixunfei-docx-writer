@@ -8,7 +8,7 @@
 - Actual mutation requires explicit `--apply`.
 - Destructive pruning requires explicit `--prune`.
 - Indexed OKR updates verify that non-target Objectives are preserved.
-- Cookie exports use private file permissions.
+- Cookie exports use mode `0600` on POSIX systems; Windows relies on the local user-profile ACL.
 - Diagnostics and errors must not print secrets or raw private payloads.
 
 ## Sensitive Data

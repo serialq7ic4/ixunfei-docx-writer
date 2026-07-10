@@ -123,7 +123,7 @@ Linux desktop-session export is not supported. See [`docs/supported-platforms.md
 ## Privacy And Security
 
 - Actual writes go only to the user-provided authorized tenant URL.
-- Exported cookie files use mode `0600`, and commands do not print cookie values.
+- Exported cookie files use mode `0600` on POSIX systems; Windows relies on the user-profile ACL. Commands do not print cookie values.
 - Remote mutations default to dry-run and require explicit `--apply`.
 - Do not commit cookies, full private URLs, internal responses, private documents, or OKR content.
 - Confirm write permission before targeting a document or OKR page.

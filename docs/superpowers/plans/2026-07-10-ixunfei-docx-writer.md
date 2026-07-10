@@ -16,7 +16,7 @@
 - Public documentation describes supported user actions without promoting internal OKR editing mechanics.
 - OKR mutations default to dry-run and require `--apply`.
 - Destructive removal requires explicit `--prune`.
-- Cookie values are never printed and exported files use mode `0600`.
+- Cookie values are never printed. Exported files use mode `0600` on POSIX systems; Windows relies on the current user's profile ACL.
 - Do not add browser automation dependencies.
 - Initial release is `v0.1.0`, and every release body comes from `CHANGELOG.md`.
 

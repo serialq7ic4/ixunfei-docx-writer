@@ -20,3 +20,4 @@ ixfwrite doctor --json --cookies %TEMP%\ixunfei_writer_cookies.json
 ```
 
 Exported cookie files are sensitive. Do not log, screenshot, commit, or retain them longer than needed.
+Windows does not expose POSIX `0600` mode bits; cookie files rely on the current user's profile ACL.

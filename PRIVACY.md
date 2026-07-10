@@ -14,7 +14,7 @@ The following data must be treated as private:
 - private tenant URLs and identifiers
 - diagnostic logs and remote error output
 
-Cookie exports use mode `0600`. Commands must not print cookie values, CSRF values, or raw private response payloads.
+Cookie exports use mode `0600` on POSIX systems. Windows relies on the local user-profile ACL. Commands must not print cookie values, CSRF values, or raw private response payloads.
 
 Delete temporary cookie and input files when they are no longer needed. Do not commit them, paste them into issues, or share them in prompts or screenshots.
 

@@ -1,5 +1,6 @@
 import base64
 import json
+import os
 import sqlite3
 import stat
 import subprocess
@@ -14,6 +15,11 @@ from ixunfei_docx_writer.cookies.windows_larkshell import (
     find_cookie_db,
     unwrap_local_state_key,
 )
+
+
+def assert_private_posix_mode(path):
+    if os.name != "nt":
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
 
 
 def test_macos_keychain_lookup_does_not_require_account(monkeypatch):
@@ -50,7 +56,7 @@ def test_exported_cookie_file_is_private(tmp_path):
         [{"name": "_csrf_token", "value": "secret-value", "domain": ".example.test"}],
     )
 
-    assert stat.S_IMODE(output.stat().st_mode) == 0o600
+    assert_private_posix_mode(output)
     assert load_cookie_objects(output)[0]["name"] == "_csrf_token"
 
 
@@ -113,4 +119,4 @@ def test_windows_export_writes_browser_cookie_json(tmp_path):
     assert payload["cookieCount"] == 1
     assert payload["hasCsrf"] is True
     assert json.loads(output.read_text(encoding="utf-8"))[0]["value"] == "csrf"
-    assert stat.S_IMODE(output.stat().st_mode) == 0o600
+    assert_private_posix_mode(output)

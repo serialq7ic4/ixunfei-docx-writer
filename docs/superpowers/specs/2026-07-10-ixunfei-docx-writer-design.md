@@ -99,7 +99,7 @@ Configuration rules:
   retain an explicit override only for diagnostics.
 - Discover the macOS Keychain item by service, with an optional account
   override; do not ship a machine-specific account identifier.
-- Store exported cookies in a mode-`0600` local file and never print values.
+- Store exported cookies with mode `0600` on POSIX systems; on Windows rely on the current user's profile ACL. Never print values.
 - Redact private URL path identifiers and remote payloads from errors.
 
 ## Documentation Policy

@@ -179,7 +179,7 @@ Linux 不支持桌面会话导出。详见 [`docs/supported-platforms.md`](docs/
 ## 隐私与安全
 
 - 实际写入仅发送到用户提供并已授权访问的租户地址。
-- Cookie 导出文件权限设为 `0600`，命令不打印 cookie 值。
+- POSIX 系统上的 Cookie 导出文件权限设为 `0600`；Windows 依赖用户目录 ACL，命令不打印 cookie 值。
 - 远程写入默认 dry-run，必须显式使用 `--apply`。
 - 不要提交 cookie、完整私有 URL、内部响应、私人文档或 OKR 内容。
 - 使用前确认你对目标文档或 OKR 页面拥有写入权限。
