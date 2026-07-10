@@ -14,6 +14,7 @@ from ixunfei_docx_writer.cookies.macos_larkshell import (
 )
 from ixunfei_docx_writer.docx import DEFAULT_SPACE_API, DocxPublishConfig, publish_markdown
 from ixunfei_docx_writer.errors import fail
+from ixunfei_docx_writer.okr import OkrWriteConfig, write_okr
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -37,7 +38,16 @@ def build_parser() -> argparse.ArgumentParser:
     publish.add_argument("--dry-run", action="store_true")
 
     okr = commands.add_parser("okr", help="Write approved OKR content.")
-    okr.add_subparsers(dest="okr_command")
+    okr_commands = okr.add_subparsers(dest="okr_command")
+    okr_write = okr_commands.add_parser("write", help="Write Objective and KR content.")
+    okr_write.add_argument("--url", required=True)
+    okr_write.add_argument("--input", required=True)
+    okr_write.add_argument("--cookies", default=DEFAULT_COOKIES)
+    okr_write.add_argument("--base-url", default="")
+    okr_write.add_argument("--objective-index", type=int)
+    okr_write.add_argument("--prune", action="store_true")
+    okr_write.add_argument("--apply", action="store_true")
+    okr_write.add_argument("--dry-run", action="store_true")
 
     cookies = commands.add_parser("cookies", help="Manage local session cookies.")
     cookie_commands = cookies.add_subparsers(dest="cookies_command")
@@ -97,6 +107,29 @@ def main(argv: list[str] | None = None) -> int:
                 subtype="remote_write_failed",
                 message=str(exc),
                 hint="Check the Markdown path, tenant URL, local session, and document permissions.",
+                retryable=True,
+            )
+        print(json.dumps(payload, ensure_ascii=False))
+        return 0
+    if args.command == "okr" and args.okr_command == "write":
+        try:
+            payload = write_okr(
+                OkrWriteConfig(
+                    url=args.url,
+                    input_path=Path(args.input),
+                    cookies_path=Path(args.cookies),
+                    base_url=args.base_url,
+                    objective_index=args.objective_index,
+                    prune=args.prune,
+                    apply=bool(args.apply and not args.dry_run),
+                )
+            )
+        except Exception as exc:
+            fail(
+                error_type="remote",
+                subtype="remote_write_failed",
+                message=str(exc),
+                hint="Check the OKR URL, input JSON, local session, and edit permissions.",
                 retryable=True,
             )
         print(json.dumps(payload, ensure_ascii=False))
