@@ -544,11 +544,12 @@ Expected: all commands exit `0`.
 - [ ] **Step 2: Run repository privacy scan**
 
 ```bash
+: "${IXFWRITE_PRIVATE_SCAN_PATTERN:?set a local private-data deny-list regex}"
 rg -n --hidden --glob '!.git/**' --glob '!dist/**' \
-  '(yf2ljykclb|7419[0-9]{12,}|7652[0-9]{12,}|7660[0-9]{12,}|11646143741561|XY6NLV7YTS|github_pat_|钱晨|周云扬|chenqian)' .
+  "$IXFWRITE_PRIVATE_SCAN_PATTERN" .
 ```
 
-Expected: no matches. Generic placeholder domains and IDs are allowed only when they do not match these patterns.
+Expected: no matches. Keep the private deny-list outside the repository.
 
 - [ ] **Step 3: Install and verify the new skill**
 

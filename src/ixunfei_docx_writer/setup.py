@@ -63,10 +63,10 @@ def normalize_runtimes(raw: Iterable[str]) -> list[str]:
         return []
     result: list[str] = []
     for value in values:
-        normalized = (
-            value.replace("claude_code", "claude-code")
-            .replace("claude", "claude-code")
-        )
+        normalized = {
+            "claude": "claude-code",
+            "claude_code": "claude-code",
+        }.get(value, value)
         if normalized not in {"codex", "claude-code"}:
             raise ValueError(f"unsupported runtime: {value}")
         if normalized not in result:
@@ -116,4 +116,3 @@ def install_skill_wrappers(
         "installed": installed,
         "skipped": skipped,
     }
-
