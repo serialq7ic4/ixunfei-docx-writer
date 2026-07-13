@@ -6,6 +6,10 @@ Entries are human-written and release-focused. Move relevant items from `Unrelea
 
 ## Unreleased
 
+### Changed
+
+- Marked the project as superseded by `ixf-toolbox` and linked the legacy command migration guide.
+
 ## v0.1.0 - 2026-07-10
 
 ### Added

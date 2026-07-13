@@ -2,6 +2,13 @@
 
 **English** | [简体中文](README.md)
 
+> **Maintenance status: superseded by `ixf-toolbox`.** New installs and future
+> feature work should use [`ixf-toolbox`](https://github.com/serialq7ic4/ixf-toolbox).
+> See the
+> [`docs/migration-from-legacy.md`](https://github.com/serialq7ic4/ixf-toolbox/blob/main/docs/migration-from-legacy.md)
+> command mapping. This repository keeps the final `ixfwrite` implementation for
+> historical compatibility and is not expected to receive new features.
+
 Let Codex, Claude Code, and other local coding agents publish Markdown as authorized i讯飞/LarkShell docx documents or write approved Objective / Key Result content into OKR pages.
 
 > Built for Codex / Claude Code usage, with `ixfwrite` as the local execution engine. It reuses the local desktop session, runs no hosted service, sends no telemetry, and requires no Open Platform app.
